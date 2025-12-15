@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextChapter Federated Query Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <h1>Next<span class="accent">Chapter</span></h1>
+                <div class="accent-line"></div>
+            </div>
+            <p class="subtitle">Federated Query Analyzer</p>
+            <p class="tagline">Task 2(b)</p>
+        </header>
+
+        <!-- Mode Selection -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="single" onclick="switchMode('single')">
+                Single Query
+            </button>
+            <button class="mode-btn" data-mode="batch" onclick="switchMode('batch')">
+                Batch Processing
+            </button>
+        </div>
+
+        <!-- Single Query Mode -->
+        <div id="single-mode" class="mode-content active">
+            <textarea id="single-query" rows="4" placeholder="Enter your natural language query...">What is the average Goodreads rating and Amazon price for books by J.K. Rowling, and why is her pen name 'Robert Galbraith' famous?</textarea>
+            <button class="btn-primary" onclick="processSingleQuery()">
+                Analyze Query
+            </button>
+            <div id="single-results" class="results-container"></div>
+        </div>
+
+        <!-- Batch Processing Mode -->
+        <div id="batch-mode" class="mode-content">
+            <p class="info-text">Enter 5 queries (one per line)</p>
+            <textarea id="batch-queries" rows="8" placeholder="Enter each query on a new line..."></textarea>
+            <button class="btn-primary" onclick="processBatchQueries()">
+                Process Batch
+            </button>
+            <div id="batch-results" class="results-container"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
